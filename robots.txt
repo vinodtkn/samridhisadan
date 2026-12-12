@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /email-setup/
+Disallow: /airbnb-photos/
+
+Sitemap: https://samridhisadanstays.com/sitemap.xml
