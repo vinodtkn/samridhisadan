@@ -13,6 +13,11 @@ function doPost(e) {
 
     const name = clean_(p.name) || 'Website visitor';
     const contact = clean_(p.contact);
+    // Ignore blank or bot requests: a real enquiry always has an email or a phone number.
+    const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const hasPhone = (clean_(p.phone || contact).replace(/\D/g, '').length >= 8);
+    if (!hasEmail && !hasPhone) return reply_({ ok: false, error: 'missing contact' });
+
     const subject = '[Samridhi Sadan] ' + (clean_(p.subject) || 'New enquiry');
 
     const rows = [
